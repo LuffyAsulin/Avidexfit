@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Avidex Fit - תוכנית אימונים חכמה</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Rubik:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .macro-water-bar {
+            background: linear-gradient(90deg, #00e1ff, #0099ff);
+            box-shadow: 0 0 8px rgba(0, 225, 255, 0.4);
+        }
+
+        .macro-text-water {
+            color: #00e1ff;
+        }
+
+        .water-container {
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .btn-water {
+            background: rgba(0, 225, 255, 0.1);
+            border: 1px solid #00e1ff;
+            color: #00e1ff;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-water:hover {
+            background: #00e1ff;
+            color: #000;
+            box-shadow: 0 0 10px rgba(0, 225, 255, 0.4);
+        }
+    </style>
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- Header -->
+        <header class="glass-header">
+            <div class="logo">
+                <i class="fa-solid fa-bolt text-primary"></i>
+                <h1>Avidex <span>Fit</span></h1>
+            </div>
+            <div class="user-greeting">
+                <span>היי, מתאמן</span>
+                <div class="avatar"><i class="fa-solid fa-user"></i></div>
+            </div>
+        </header>
+
+        <!-- Main Content Area -->
+        <main id="main-content">
+
+            <!-- VIEW: Planner -->
+            <section id="view-planner" class="view active">
+                <div class="section-header">
+                    <h2><i class="fa-regular fa-calendar-alt"></i> תוכנית שבועית</h2>
+                    <p>תכנן את האימונים והמנוחה שלך לכל יום</p>
+                </div>
+
+                <div class="days-slider">
+                    <!-- Javascript will populate days here -->
+                </div>
+
+                <div class="day-details-card glass-card">
+                    <div class="day-header">
+                        <h3 id="planner-selected-day-title">יום ראשון</h3>
+                        <div class="rest-toggle">
+                            <label class="switch">
+                                <input type="checkbox" id="rest-day-checkbox">
+                                <span class="slider round"></span>
+                            </label>
+                            <span>יום מנוחה</span>
+                        </div>
+                    </div>
+
+                    <div id="exercise-list-container">
+                        <div class="exercise-list" id="planner-exercise-list">
+                            <!-- Exercises will be appended here -->
+                        </div>
+                        <button class="btn-primary" id="btn-add-exercise">
+                            <i class="fa-solid fa-plus"></i> הוסף תרגיל
+                        </button>
+                    </div>
+
+                    <div id="rest-day-message" class="hidden">
+                        <i class="fa-solid fa-bed text-primary" style="font-size: 3rem; margin-bottom: 1rem;"></i>
+                        <h4>יום מנוחה מוגדר</h4>
+                        <p>השרירים גדלים בזמן המנוחה לא פחות מאשר באימון.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VIEW: Tracker -->
+            <section id="view-tracker" class="view">
+                <div class="section-header">
+                    <h2><i class="fa-solid fa-dumbbell"></i> מעקב אימון</h2>
+                    <p>תעד את המשקלים והסטים שלך היום</p>
+                </div>
+
+                <div class="today-summary glass-card tracking-card">
+                    <div class="tracker-header-actions d-flex justify-between align-center mb-3">
+                        <h3 id="tracker-day-title">אימון יום ראשון</h3>
+                    </div>
+
+                    <!-- Tracker Day Switcher -->
+                    <div class="tracker-days-slider days-slider mb-3">
+                        <!-- Javascript will populate days here -->
+                    </div>
+
+                    <p id="tracker-exercise-count" class="text-muted text-sm">4 תרגילים מתוכננים</p>
+                    <div class="progress-bar-container mt-2">
+                        <div class="progress-bar" id="workout-progress" style="width: 0%"></div>
+                    </div>
+                </div>
+
+                <div class="tracking-list" id="tracker-exercise-list">
+                    <!-- Tracking cards will be placed here -->
+                </div>
+
+                <div class="bottom-action">
+                    <button class="btn-success btn-large w-100" id="btn-finish-workout">
+                        <i class="fa-solid fa-check-circle"></i> סיים אימון
+                    </button>
+                </div>
+
+                <!-- Rest day or empty state -->
+                <div id="tracker-empty-state" class="empty-state hidden">
+                    <i class="fa-regular fa-calendar-xmark"></i>
+                    <h3>אין אימון להיום</h3>
+                    <p>כדאי להנות מהמנוחה או להגדיר תרגילים במסך התכנון.</p>
+                    <button class="btn-primary mt-3" onclick="app.switchTab('planner')">מעבר לתכנון</button>
+                </div>
+            </section>
+
+            <!-- VIEW: Analytics -->
+            <section id="view-analytics" class="view">
+                <div class="section-header">
+                    <h2><i class="fa-solid fa-chart-line"></i> לוח בקרה ודוחות</h2>
+                    <p>מבט כולל על ההתקדמות והמידע שלך</p>
+                </div>
+
+                <div class="analytics-dashboard-grid">
+
+                    <!-- Highlights (Streak & Workouts) -->
+                    <div class="glass-card analytics-highlight-card" style="grid-column: 1 / -1;">
+                        <div class="d-flex justify-around align-center flex-wrap" style="gap:1rem;">
+                            <div class="text-center">
+                                <i class="fa-solid fa-fire text-danger"
+                                    style="font-size: 2.5rem; filter: drop-shadow(0 0 10px var(--danger));"></i>
+                                <h3 class="mt-2" id="stat-streak" style="font-size:1.8rem;">0</h3>
+                                <p class="text-sm text-muted">רצף אימונים (ימים)</p>
+                            </div>
+                            <div class="text-center">
+                                <i class="fa-solid fa-weight-scale text-secondary" style="font-size: 2.5rem;"></i>
+                                <h3 class="mt-2" id="stat-weight-change" style="font-size:1.8rem; direction: ltr;">-
+                                </h3>
+                                <p class="text-sm text-muted">שינוי משקל מ-7 ימים</p>
+                            </div>
+                            <div class="text-center">
+                                <i class="fa-solid fa-dumbbell text-primary" style="font-size: 2.5rem;"></i>
+                                <h3 class="mt-2" id="stat-total-workouts" style="font-size:1.8rem;">0</h3>
+                                <p class="text-sm text-muted">סה"כ אימונים</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- BMI Calculator -->
+                    <div class="glass-card flex-column justify-between">
+                        <h3><i class="fa-solid fa-scale-balanced text-primary"></i> מדד BMI</h3>
+                        <div class="bmi-form mt-3" style="display: flex; gap: 10px; margin-bottom: 1rem;">
+                            <div class="input-group" style="flex:1;">
+                                <label>גובה (ס"מ)</label>
+                                <input type="number" id="bmi-height" placeholder="175">
+                            </div>
+                            <div class="input-group" style="flex:1;">
+                                <label>גיל</label>
+                                <input type="number" id="bmi-age" placeholder="28">
+                            </div>
+                        </div>
+
+                        <div class="bmi-result-area text-center" style="margin-top:auto;">
+                            <div class="bmi-circle"
+                                style="width: 100px; height: 100px; margin: 0 auto; line-height: 100px;">
+                                <span id="bmi-value" style="font-size:1.8rem;">--.-</span>
+                            </div>
+                            <h4 id="bmi-status" class="mt-2 text-muted">עדכן נתונים</h4>
+                        </div>
+                    </div>
+
+                    <!-- Weight Log -->
+                    <div class="glass-card flex-column">
+                        <div class="d-flex justify-between align-center mb-3">
+                            <h3 style="margin:0;"><i class="fa-solid fa-weight-scale text-primary"></i> משקל גוף</h3>
+                            <button class="btn-icon" id="btn-add-weight" style="padding: 5px 10px;"><i
+                                    class="fa-solid fa-plus"></i></button>
+                        </div>
+                        <div class="weight-history-list" id="weight-history-list" style="flex:1; max-height: 250px;">
+                            <!-- Weight history items -->
+                        </div>
+                    </div>
+
+                    <!-- Progress Stats -->
+                    <div class="glass-card" style="grid-column: 1 / -1;">
+                        <h3><i class="fa-solid fa-trophy text-primary"></i> התקדמות משקלי עבודה</h3>
+                        <p class="text-sm text-muted mb-3">צפה בשיפור במשקלים בתרגילים השונים</p>
+                        <div class="exercise-progress-list" id="exercise-progress-list">
+                            <!-- Progress items -->
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="mt-4 text-center">
+                    <button class="btn-delete" id="btn-reset-dashboard"
+                        style="background: rgba(255, 71, 87, 0.1); color: var(--danger); border: 1px solid var(--danger); padding: 0.5rem 1rem; border-radius: var(--border-radius-sm); cursor: pointer; display: inline-flex; align-items: center; gap: 0.5rem; transition: var(--transition);">
+                        <i class="fa-solid fa-triangle-exclamation"></i> איפוס נתוני לוח בקרה
+                    </button>
+                    <p class="text-sm text-muted mt-2" style="font-size: 0.8rem;">פעולה זו תמחק את רצף האימונים ואת
+                        שקילות העבר.</p>
+                </div>
+            </section>
+
+            <!-- VIEW: Nutrition -->
+            <section id="view-nutrition" class="view">
+                <div class="section-header">
+                    <div class="d-flex justify-between align-center">
+                        <div>
+                            <h2><i class="fa-solid fa-apple-whole text-primary"></i> מעקב תזונה</h2>
+                            <p>עקוב אחר הקלוריות ואבות המזון שלך</p>
+                        </div>
+                        <button class="btn-icon" id="btn-nutrition-settings" title="הגדרות יעדים"><i
+                                class="fa-solid fa-gear"></i></button>
+                    </div>
+                </div>
+
+                <!-- Nutrition Day Switcher -->
+                <div class="nutrition-days-slider days-slider mb-3">
+                    <!-- Javascript will populate days here -->
+                </div>
+
+                <div class="glass-card mb-4">
+                    <div class="d-flex justify-between align-center mb-3">
+                        <button class="btn-icon" id="btn-prev-nutrition-day" title="הקודם"><i
+                                class="fa-solid fa-chevron-right"></i></button>
+                        <h3 style="margin:0;">סיכום יומי: <span id="nutrition-day-title" class="text-primary"></span>
+                        </h3>
+                        <button class="btn-icon" id="btn-next-nutrition-day" title="הבא"><i
+                                class="fa-solid fa-chevron-left"></i></button>
+                    </div>
+
+                    <!-- Macros Progress -->
+                    <div class="macros-container mt-3">
+
+                        <div class="macro-item">
+                            <div class="macro-header">
+                                <span>קלוריות</span>
+                                <span class="macro-text-cals text-sm"><span id="cals-current">0</span> / <span
+                                        id="cals-goal">0</span></span>
+                            </div>
+                            <div class="progress-bar-container macro-progress-bg">
+                                <div class="progress-bar macro-cals-bar" id="cals-bar" style="width: 0%"></div>
+                            </div>
+                            <div class="text-sm text-muted mt-1 text-left" id="cals-remaining">0 נותר</div>
+                        </div>
+
+                        <div class="macro-item mt-3">
+                            <div class="macro-header">
+                                <span>חלבון</span>
+                                <span class="macro-text-prot text-sm"><span id="prot-current">0</span> / <span
+                                        id="prot-goal">0</span> ג'</span>
+                            </div>
+                            <div class="progress-bar-container macro-progress-bg">
+                                <div class="progress-bar macro-prot-bar" id="prot-bar" style="width: 0%"></div>
+                            </div>
+                            <div class="text-sm text-muted mt-1 text-left" id="prot-remaining">0 נותר</div>
+                        </div>
+
+                        <div class="macro-item mt-3">
+                            <div class="macro-header">
+                                <span>פחמימה</span>
+                                <span class="macro-text-carb text-sm"><span id="carb-current">0</span> / <span
+                                        id="carb-goal">0</span> ג'</span>
+                            </div>
+                            <div class="progress-bar-container macro-progress-bg">
+                                <div class="progress-bar macro-carb-bar" id="carb-bar" style="width: 0%"></div>
+                            </div>
+                            <div class="text-sm text-muted mt-1 text-left" id="carb-remaining">0 נותר</div>
+                        </div>
+
+                        <div class="macro-item mt-3">
+                            <div class="macro-header">
+                                <span>שומן</span>
+                                <span class="macro-text-fat text-sm"><span id="fat-current">0</span> / <span
+                                        id="fat-goal">0</span> ג'</span>
+                            </div>
+                            <div class="progress-bar-container macro-progress-bg">
+                                <div class="progress-bar macro-fat-bar" id="fat-bar" style="width: 0%"></div>
+                            </div>
+                            <div class="text-sm text-muted mt-1 text-left" id="fat-remaining">0 נותר</div>
+                        </div>
+
+                        <!-- Water -->
+                        <div class="water-container d-flex justify-between align-center">
+                            <div style="flex: 1; margin-left: 1rem;">
+                                <div class="macro-header" style="margin-bottom: 0.4rem;">
+                                    <span><i class="fa-solid fa-glass-water"></i> מים (ליטר)</span>
+                                    <span class="macro-text-water text-sm"><span id="water-current">0</span> / <span
+                                            id="water-goal">2.5</span></span>
+                                </div>
+                                <div class="progress-bar-container macro-progress-bg">
+                                    <div class="progress-bar macro-water-bar" id="water-bar" style="width: 0%"></div>
+                                </div>
+                                <div class="text-sm mt-1 text-left" id="water-remaining"></div>
+                            </div>
+                            <div class="d-flex" style="gap: 5px; flex-direction: row;">
+                                <button class="btn-water" id="btn-add-water" title="הוסף 0.5 ליטר מים"><i
+                                        class="fa-solid fa-plus"></i></button>
+                                <button class="btn-water" id="btn-remove-water" title="הורד 0.5 ליטר מים"><i
+                                        class="fa-solid fa-minus"></i></button>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Daily Meals Log -->
+                <div class="glass-card">
+                    <div class="d-flex justify-between align-center mb-3">
+                        <h3><i class="fa-solid fa-utensils text-primary"></i> ארוחות היום</h3>
+                        <div class="d-flex" style="gap:0.5rem">
+                            <button class="btn-icon" id="btn-add-meal" title="הוסף ארוחה"><i
+                                    class="fa-solid fa-plus"></i></button>
+                            <button class="btn-icon" id="btn-favorite-meals" title="ארוחות שמורות"><i
+                                    class="fa-solid fa-book-open"></i></button>
+                        </div>
+                    </div>
+
+                    <div class="meals-list" id="daily-meals-list">
+                        <!-- Meals for the day will be appended here -->
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- VIEW: Nutrition Calculator -->
+            <section id="view-nutrition-calc" class="view">
+                <div class="section-header">
+                    <h2><i class="fa-solid fa-calculator text-primary"></i> מחשבון תזונה</h2>
+                    <p>חשב ערכים תזונתיים לפי כמות ויחס של 100 גרם / מ"ל</p>
+                </div>
+
+                <div class="glass-card mb-4">
+                    <h3>הזן ערכים ל-100 ג' / מ"ל <i class="fa-solid fa-cookie-bite text-primary"></i></h3>
+                    <div class="grid-2-col mt-3 mb-3">
+                        <div class="input-group">
+                            <label>קלוריות (ל-100)</label>
+                            <input type="number" id="calc-cals-100" placeholder="לדוגמה: 60">
+                        </div>
+                        <div class="input-group">
+                            <label>חלבון (ל-100)</label>
+                            <input type="number" id="calc-prot-100" placeholder="0">
+                        </div>
+                        <div class="input-group">
+                            <label>פחמימה (ל-100)</label>
+                            <input type="number" id="calc-carb-100" placeholder="0">
+                        </div>
+                        <div class="input-group">
+                            <label>שומן (ל-100)</label>
+                            <input type="number" id="calc-fat-100" placeholder="0">
+                        </div>
+                    </div>
+
+                    <h3 class="mt-4 border-top pt-3">לכמה גרם/מ"ל לחשב? <i
+                            class="fa-solid fa-scale-unbalanced text-secondary"></i></h3>
+                    <div class="input-group mt-3">
+                        <label>כמות נצרכת סופית:</label>
+                        <input type="number" id="calc-amount" placeholder="לדוגמה: 250">
+                    </div>
+                </div>
+
+                <!-- Calculator Results Area -->
+                <div class="glass-card text-center"
+                    style="background: linear-gradient(135deg, rgba(13, 15, 20, 0.95), rgba(30, 35, 48, 0.8));">
+                    <h3 class="mb-3">תוצאה סופית:</h3>
+
+                    <div class="d-flex justify-around align-center flex-wrap" style="gap:1rem;">
+                        <div class="text-center">
+                            <h3 id="calc-res-cals" class="text-primary" style="font-size:2rem;">0</h3>
+                            <p class="text-sm text-muted">קלוריות</p>
+                        </div>
+                        <div class="text-center">
+                            <h3 id="calc-res-prot" style="font-size:1.5rem; color:var(--macro-prot);">0</h3>
+                            <p class="text-sm text-muted">חלבון (ג')</p>
+                        </div>
+                        <div class="text-center">
+                            <h3 id="calc-res-carb" style="font-size:1.5rem; color:var(--macro-carb);">0</h3>
+                            <p class="text-sm text-muted">פחמימה (ג')</p>
+                        </div>
+                        <div class="text-center">
+                            <h3 id="calc-res-fat" style="font-size:1.5rem; color:var(--macro-fat);">0</h3>
+                            <p class="text-sm text-muted">שומן (ג')</p>
+                        </div>
+                    </div>
+
+                    <button class="btn-primary w-100 mt-4" id="btn-calc-add-meal">
+                        <i class="fa-solid fa-utensils"></i> הוסף כארוחה ליומיום המוצג
+                    </button>
+                </div>
+            </section>
+
+            <!-- App Developer Footer -->
+            <div class="app-footer mt-4 mb-2"
+                style="text-align: center; padding: 1.5rem 1rem; background: rgba(0, 0, 0, 0.2); border-radius: var(--border-radius-lg); border: 1px dashed var(--primary); transition: all 0.3s ease;">
+                <a href="https://avidex.dev/" target="_blank"
+                    style="text-decoration: none; display: block; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 1rem; margin-bottom: 1rem;">
+                    <h4 style="color: var(--text-main); margin-bottom: 0.5rem; font-weight: 500; font-size: 1.1rem;">
+                        נוצר ע"י <span class="text-primary"
+                            style="font-weight: 800; text-shadow: 0 0 10px var(--primary-glow);">Avidex</span> פיתוח
+                        אתרים
+                    </h4>
+                    <p class="text-muted text-sm"
+                        style="display: flex; align-items: center; justify-content: center; gap: 0.5rem;">
+                        <i class="fa-solid fa-phone text-secondary"></i> <span
+                            style="letter-spacing: 1px;">052-6750501</span>
+                    </p>
+                    <div style="margin-top: 0.8rem; font-size: 0.85rem; color: var(--primary);">
+                        לחץ כאן למעבר לאתר <i class="fa-solid fa-arrow-up-right-from-square"
+                            style="margin-right: 0.3rem;"></i>
+                    </div>
+                </a>
+                <div class="disclaimer-text text-muted" style="font-size: 0.85rem; line-height: 1.5;">
+                    <i class="fa-solid fa-circle-info mb-1"
+                        style="font-size: 1.2rem; color: var(--secondary); margin-bottom: 0.3rem;"></i><br>
+                    הפרויקט הינו להמחשה ולא לשימוש מסחרי.<br>
+                    המידע נשמר ב-Local Storage המקומי של הדפדפן וניתן להשתמש באתר באופן חופשי.
+                </div>
+            </div>
+
+        </main>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav">
+            <button class="nav-item active" data-target="planner">
+                <i class="fa-solid fa-calendar-days"></i>
+                <span>תכנון</span>
+            </button>
+            <button class="nav-item" data-target="tracker">
+                <i class="fa-solid fa-dumbbell"></i>
+                <span>מעקב</span>
+            </button>
+            <button class="nav-item" data-target="nutrition">
+                <i class="fa-solid fa-apple-whole"></i>
+                <span>תזונה</span>
+            </button>
+            <button class="nav-item" data-target="nutrition-calc">
+                <i class="fa-solid fa-calculator"></i>
+                <span>מחשבון</span>
+            </button>
+            <button class="nav-item" data-target="analytics">
+                <i class="fa-solid fa-chart-pie"></i>
+                <span>דוחות</span>
+            </button>
+        </nav>
+
+    </div>
+
+    <!-- MODAL: Add Exercise -->
+    <div class="modal-overlay" id="modal-add-exercise">
+        <div class="modal-content glass-card">
+            <div class="modal-header">
+                <h3>הוסף תרגיל חדש</h3>
+                <button class="btn-close" id="btn-close-exercise-modal"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="input-group mb-3">
+                    <label>שם התרגיל</label>
+                    <input type="text" id="input-exercise-name" placeholder="לדוגמה: לחיצת חזה עם משקולות">
+                </div>
+                <div class="grid-2-col mb-4">
+                    <div class="input-group">
+                        <label>מספר סטים</label>
+                        <input type="number" id="input-exercise-sets" value="3" min="1">
+                    </div>
+                    <div class="input-group">
+                        <label>חזרות יעד</label>
+                        <input type="text" id="input-exercise-reps" value="10-12" placeholder="לדוגמה: 10">
+                    </div>
+                </div>
+                <button class="btn-primary w-100" id="btn-save-exercise">שמור תרגיל</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: Log Body Weight -->
+    <div class="modal-overlay" id="modal-log-weight">
+        <div class="modal-content glass-card">
+            <div class="modal-header">
+                <h3>הזנת שקילה שבועית</h3>
+                <button class="btn-close" id="btn-close-weight-modal"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="input-group mb-4">
+                    <label>משקל נוכחי (ק"ג)</label>
+                    <input type="number" id="input-body-weight" step="0.1" placeholder="לדוגמה: 75.5">
+                </div>
+                <button class="btn-primary w-100" id="btn-save-body-weight">שמור שקילה</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: Nutrition Goals -->
+    <div class="modal-overlay" id="modal-nutrition-goals">
+        <div class="modal-content glass-card">
+            <div class="modal-header">
+                <h3>הגדרת יעדי תזונה</h3>
+                <button class="btn-close" id="btn-close-nutrition-goals"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="grid-2-col mb-3">
+                    <div class="input-group">
+                        <label>קלוריות</label>
+                        <input type="number" id="input-goal-cals" placeholder="לדוגמה: 2000">
+                    </div>
+                    <div class="input-group">
+                        <label>חלבון (ג')</label>
+                        <input type="number" id="input-goal-prot" placeholder="לדוגמה: 150">
+                    </div>
+                </div>
+                <div class="grid-2-col mb-4">
+                    <div class="input-group">
+                        <label>פחמימה (ג')</label>
+                        <input type="number" id="input-goal-carb" placeholder="לדוגמה: 200">
+                    </div>
+                    <div class="input-group">
+                        <label>שומן (ג')</label>
+                        <input type="number" id="input-goal-fat" placeholder="לדוגמה: 70">
+                    </div>
+                </div>
+                <div class="input-group mb-4">
+                    <label>מים (ליטר)</label>
+                    <input type="number" step="0.5" id="input-goal-water" placeholder="לדוגמה: 2.5">
+                </div>
+                <button class="btn-primary w-100" id="btn-save-nutrition-goals">שמור יעדים</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: Add Meal -->
+    <div class="modal-overlay" id="modal-add-meal">
+        <div class="modal-content glass-card">
+            <div class="modal-header">
+                <h3>הוסף ארוחה</h3>
+                <button class="btn-close" id="btn-close-add-meal"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="input-group mb-3">
+                    <label>שם הארוחה</label>
+                    <input type="text" id="input-meal-name" placeholder="לדוגמה: ארוחת צהריים">
+                </div>
+                <div class="grid-2-col mb-3">
+                    <div class="input-group">
+                        <label>קלוריות</label>
+                        <input type="number" id="input-meal-cals" placeholder="0">
+                    </div>
+                    <div class="input-group">
+                        <label>חלבון (ג')</label>
+                        <input type="number" id="input-meal-prot" placeholder="0">
+                    </div>
+                </div>
+                <div class="grid-2-col mb-4">
+                    <div class="input-group">
+                        <label>פחמימה (ג')</label>
+                        <input type="number" id="input-meal-carb" placeholder="0">
+                    </div>
+                    <div class="input-group">
+                        <label>שומן (ג')</label>
+                        <input type="number" id="input-meal-fat" placeholder="0">
+                    </div>
+                </div>
+                <div class="input-group mb-4"
+                    style="flex-direction:row; align-items:center; justify-content:flex-start;">
+                    <input type="checkbox" id="input-meal-save-fav" style="width:auto; margin-left:8px;">
+                    <label style="margin:0; cursor:pointer;" for="input-meal-save-fav">שמור למאגר הארוחות
+                        השמורות</label>
+                </div>
+                <button class="btn-primary w-100" id="btn-save-meal">שמור ארוחה</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: Edit Meal -->
+    <div class="modal-overlay" id="modal-edit-meal">
+        <div class="modal-content glass-card">
+            <div class="modal-header">
+                <h3>ערוך ארוחה</h3>
+                <button class="btn-close" id="btn-close-edit-meal"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="edit-meal-idx">
+                <div class="input-group mb-3">
+                    <label>שם הארוחה</label>
+                    <input type="text" id="edit-meal-name" placeholder="לדוגמה: ארוחת צהריים">
+                </div>
+                <div class="grid-2-col mb-3">
+                    <div class="input-group">
+                        <label>קלוריות</label>
+                        <input type="number" id="edit-meal-cals" placeholder="0">
+                    </div>
+                    <div class="input-group">
+                        <label>חלבון (ג')</label>
+                        <input type="number" id="edit-meal-prot" placeholder="0">
+                    </div>
+                </div>
+                <div class="grid-2-col mb-4">
+                    <div class="input-group">
+                        <label>פחמימה (ג')</label>
+                        <input type="number" id="edit-meal-carb" placeholder="0">
+                    </div>
+                    <div class="input-group">
+                        <label>שומן (ג')</label>
+                        <input type="number" id="edit-meal-fat" placeholder="0">
+                    </div>
+                </div>
+                <button class="btn-primary w-100" id="btn-update-meal">עדכן ארוחה</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: Favorite Meals List -->
+    <div class="modal-overlay" id="modal-favorite-meals">
+        <div class="modal-content glass-card">
+            <div class="modal-header">
+                <h3>מאגר ארוחות שמורות</h3>
+                <button class="btn-close" id="btn-close-fav-meals"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="input-group mb-3">
+                    <input type="text" id="input-search-fav-meals" placeholder="חפש במאגר..."
+                        style="border-radius:20px; text-align:right; padding-right:1rem;">
+                </div>
+                <div style="max-height: 350px; overflow-y: auto;">
+                    <div class="favorite-meals-list" id="favorite-meals-list">
+                        <!-- Favorite meals appended here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
